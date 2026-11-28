@@ -119,24 +119,28 @@ window.COURSE = {
       ],
       quiz: [
         {
+          s: 1,
           q: "Algoritmanın son 5 yılın satış verilerini inceleyerek kendi kurallarını çıkarması ve yeni veriyle tahminlerini iyileştirmesi hangi kavramı tanımlar?",
           options: ["Doğal Dil İşleme (NLP)", "Kural tabanlı otomasyon", "Makine Öğrenimi (ML)", "Bilgisayarlı Görü"],
           answer: 2,
           explain: "Makine öğreniminde kurallar tek tek yazılmaz, geçmiş veriden öğrenilir. Kural tabanlı otomasyonda ise kuralları insan yazar; veri arttıkça kendiliğinden iyileşmez."
         },
         {
+          s: 2,
           q: "Yedek parça için tedarikçilerden teklif isteyen, teklifleri kıyaslayıp yönetici onayına sunan ve onay sonrası ERP'de siparişi açan sistem hangi nesle örnektir?",
           options: ["Ajan Tabanlı YZ (Agentic AI)", "Üretken YZ (GenAI)", "Geleneksel (Analitik) YZ", "Derin Öğrenme"],
           answer: 0,
           explain: "Hedefi alt adımlara bölüp sistemlerde aksiyon alan yapı ajan tabanlı YZ'dir. Üretken YZ yalnızca metni (örneğin teklif e-postasını) yazar; aksiyonu almaz. Onay adımı ise döngüdeki insan ilkesinin gereğidir."
         },
         {
+          s: 3,
           q: "Ekip, “stok 100 adedin altına düşünce otomatik sipariş öner” kuralı için bir makine öğrenimi platformu satın almayı öneriyor. Bu hangi başarısızlık nedenine örnektir?",
           options: ["Aşırı güven", "Kara kutu sorunu", "Veri ve altyapı hazırlığını hafife almak", "Basit sorunlara karmaşık çözümler aramak"],
           answer: 3,
           explain: "Kural net ve tek değişkenliyse standart bir yazılım kuralı yeterlidir. Pahalı bir YZ platformu maliyet ve karmaşıklık ekler, değer eklemez."
         },
         {
+          s: 4,
           q: "Bir sağlayıcı iki ürün için de MAPE'nin yaklaşık %15 olduğunu söylüyor. A ürününde tahminler bazen fazla bazen eksik; B ürününde ise her hafta gerçekleşenin üzerinde. Hangi yorum doğrudur?",
           options: [
             "MAPE eşit olduğu için iki modelin performansı da aynıdır.",
@@ -148,6 +152,7 @@ window.COURSE = {
           explain: "MAPE hatanın büyüklüğünü, sapma ise yönünü gösterir. Hataları tek yöne yığılan model, ortalama hata aynı olsa bile stokları sistematik olarak şişirir. Bu yüzden ikisi birlikte okunmalıdır."
         },
         {
+          s: 4,
           q: "Bir sağlayıcı “modelimiz %95 doğru” diyor. İlk sormanız gereken soru hangisidir?",
           options: [
             "Model hangi programlama diliyle yazıldı?",
@@ -266,30 +271,35 @@ window.COURSE = {
       ],
       quiz: [
         {
+          s: 1,
           q: "Süreç madenciliği yazılımlarının temel veri kaynağı nedir?",
           options: ["Çalışan mülakatları", "Beyaz tahtadaki akış şemaları", "Müşteri memnuniyet anketleri", "Kurumsal sistemlerin zaman damgalı olay günlükleri (Event Log)"],
           answer: 3,
           explain: "ERP, WMS, TMS gibi sistemlerdeki her işlem zaman damgalı bir iz bırakır. Süreç madenciliği bu kayıtları okuduğu için sürecin olması gereken halini değil, gerçek halini gösterir."
         },
         {
+          s: 2,
           q: "Bir siparişin aktarımındaki 48 saatlik boşluk, sistem dışında yapılan Excel ve e-posta işlerinden kaynaklanıyor. Bu boşlukta ne yapıldığını görünür kılmak için hangisi kullanılır?",
           options: ["Süreç Madenciliği", "Dijital İkiz", "Görev Madenciliği", "RAG"],
           answer: 2,
           explain: "Süreç madenciliği boşluğun varlığını gösterir ama içini göremez, çünkü işler sistem dışında yapılıyor. Görev madenciliği masaüstü etkileşimlerini analiz ederek o boşluğu doldurur."
         },
         {
+          s: 4,
           q: "Bir süreç madenciliği pilotu için olay günlüğünde mutlaka bulunması gereken üç alan hangisidir?",
           options: ["Vaka kimliği, aktivite ve zaman damgası", "Kullanıcı adı, departman ve unvan", "Ürün fotoğrafı, fiyat ve tedarikçi adı", "Yalnızca aktivite adları"],
           answer: 0,
           explain: "Vaka kimliği adımları aynı iş öğesine bağlar, aktivite ne olduğunu, zaman damgası ne zaman olduğunu söyler. Bu üçü olmadan akış haritası ve süre analizi kurulamaz; diğer alanlar analizi yalnızca zenginleştirir."
         },
         {
+          s: 1,
           q: "Analiz, satın alma siparişlerinin bir kısmında faturanın sipariş onayından önce sisteme girildiğini gösteriyor. Bu bulgu hangi analiz türünün tipik çıktısıdır?",
           options: ["Talep tahmini", "Uygunluk kontrolü (Conformance Checking)", "Görev madenciliği", "İnce ayar (Fine-Tuning)"],
           answer: 1,
           explain: "Uygunluk kontrolü gerçekleşen akışı tanımlı süreçle karşılaştırır ve kural dışı sıralamaları, atlanan onayları işaretler. Bu bulgular hem verimlilik hem iç kontrol açısından değerlidir."
         },
         {
+          s: 4,
           q: "Depo planlama ekibinde görev madenciliği pilotu başlatmak istiyorsunuz. Başlamadan önce yapılması gereken en doğru adım hangisidir?",
           options: [
             "Davranışlar değişmesin diye çalışanlara haber vermeden iki hafta kayıt almak.",
@@ -393,30 +403,35 @@ window.COURSE = {
       ],
       quiz: [
         {
+          s: 1,
           q: "Bir 3D fabrika modelinin dijital ikiz sayılabilmesi için olmazsa olmaz koşul nedir?",
           options: ["Yüksek çözünürlüklü 3D grafikler", "Fiziksel sistemden düzenli (ideal olarak canlı) veri alıp bu veriyle sürekli güncellenmesi", "Bulutta barındırılması", "Sanal gerçeklik gözlüğüyle gezilebilmesi"],
           answer: 1,
           explain: "Dijital ikizi sıradan bir modelden ayıran şey görüntü kalitesi değil, gerçek dünyayla veri bağlantısıdır. Grafik, bulut veya VR yalnızca sunum ve altyapı tercihleridir."
         },
         {
+          s: 2,
           q: "“Ya bir parçanın tedariki 2 hafta gecikirse tüm filoda ne olur?” sorusu hangi analiz türüne örnektir?",
           options: ["Kök neden analizi", "Görev madenciliği", "Kapsam 3 hesabı", "What-if (senaryo) analizi"],
           answer: 3,
           explain: "What-if analizi henüz olmamış bir değişikliğin etkisini simüle eder. Kök neden analizi ise geçmişte olmuş bir sorunun nedenini arar; yönü tam terstir."
         },
         {
+          s: 4,
           q: "Dijital ikiz “bu gidişle 5. haftada stoksuzluk yaşanacak” uyarısı veriyor ama hangi aksiyonun alınması gerektiğini önermiyor. Bu ikiz hangi olgunluk seviyesindedir?",
           options: ["Otonom", "Kuralcı (Prescriptive)", "Öngörücü (Predictive)", "Betimleyici (Descriptive)"],
           answer: 2,
           explain: "Gelecekte ne olacağını tahmin eden ama ne yapılacağını önermeyen ikiz öngörücü seviyededir. Seçenekleri ve maliyetlerini önerseydi kuralcı, aksiyonu kendisi alsaydı otonom olurdu."
         },
         {
+          s: 4,
           q: "Temsili senaryoda haftalık talep 2.000 adet, eldeki stok 9.000 adet ve 3. hafta sonunda gelecek 8.000 adetlik sevkiyat 2 hafta gecikiyor. Hiçbir önlem alınmazsa ilk kez karşılanamayan talep hangi haftada oluşur?",
           options: ["5. hafta", "3. hafta", "4. hafta", "6. hafta"],
           answer: 0,
           explain: "Stok her hafta 2.000 azalır: 7.000, 5.000, 3.000, 1.000. 4. hafta sonunda 1.000 adet kalır ve güvenlik stoğunun altına inilir; 5. haftadaki 2.000 adetlik talebin 1.000 adedi karşılanamaz."
         },
         {
+          s: 3,
           q: "Yeni kiralanan bir deponun raf yerleşimini yalnızca bir kez belirlemeniz gerekiyor. Hangi yaklaşım daha mantıklıdır?",
           options: ["Kapsamlı bir dijital ikiz yatırımı yapmak", "Tek seferlik bir simülasyon veya yerleşim analizi yaptırmak", "Ajan tabanlı bir YZ sistemi kurmak", "Görev madenciliği başlatmak"],
           answer: 1,
@@ -532,12 +547,14 @@ window.COURSE = {
       ],
       quiz: [
         {
+          s: 1,
           q: "Fabrika ve depoların satın aldığı elektrikten kaynaklanan emisyonlar hangi kapsama girer?",
           options: ["Kapsam 1", "Kapsam 3", "Kapsam 2", "Hiçbir kapsama girmez"],
           answer: 2,
           explain: "Kapsam 2, satın alınan elektrik, buhar, ısıtma ve soğutmadan kaynaklanan dolaylı emisyonlardır. Emisyon santralde oluşur ama tüketimin sorumlusu sizsiniz."
         },
         {
+          s: 1,
           q: "Şirketiniz tüm nakliyesini bir lojistik firmasına (3PL) yaptırıyor. 3PL'in kamyonlarından çıkan emisyonlar sizin envanterinizde nasıl sınıflandırılır?",
           options: [
             "Kapsam 1, çünkü taşınan yük bizim.",
@@ -549,6 +566,7 @@ window.COURSE = {
           explain: "Kapsam 1 yalnızca sahip olduğunuz veya kontrol ettiğiniz kaynakları içerir. Dış kaynaklı taşımacılık Kapsam 3'tür; azaltmak için 3PL ile birlikte çalışmanız gerekir."
         },
         {
+          s: 3,
           q: "Sürdürülebilirlik ekibi, her ay güncellenen mevzuat ve tedarikçi sözleşmeleri hakkında soru cevaplayan bir asistan istiyor; her cevabın hangi belgenin hangi bölümüne dayandığını görmek zorunlu. En uygun yaklaşım hangisidir?",
           options: [
             "Güvenli kurumsal ortamda çalışan, yetkili belge havuzuna bağlı bir RAG çözümü",
@@ -560,6 +578,7 @@ window.COURSE = {
           explain: "Sık değişen bilgi ve kaynak gösterme ihtiyacı RAG'in güçlü olduğu alandır: Yeni belge havuza eklenir, yeniden eğitim gerekmez. İnce ayar kaynak göstermez; ücretsiz bot ise gizlilik riski taşır."
         },
         {
+          s: 2,
           q: "Bir GenAI asistanı SKDM raporu taslağında “yönetmeliğin ilgili maddesine göre” diyerek bir referans veriyor; kontrol edildiğinde bu maddenin belgede olmadığı görülüyor. Bu durum nedir ve ne yapılmalıdır?",
           options: [
             "Veri sızıntısıdır; olay BT güvenliğine bildirilmelidir.",
@@ -571,6 +590,7 @@ window.COURSE = {
           explain: "Kendinden emin ama gerçek dışı içerik üretmek halüsinasyondur. Kaynak gösterilmesi doğruluğun garantisi değildir; RAG bile yanlış parça getirebilir. Raporlamada insan doğrulaması zorunlu olmalıdır."
         },
         {
+          s: 4,
           q: "AB'ye çelik ürün ihraç eden bir Türk üreticisinden, SKDM (CBAM) kapsamında AB'li alıcısının en çok ihtiyaç duyacağı veri hangisidir?",
           options: [
             "Yalnızca şirketin toplam yıllık karbon ayak izi (kurumsal tek rakam)",
@@ -711,6 +731,7 @@ window.COURSE = {
       ],
       quiz: [
         {
+          s: 1,
           q: "Hangisi doğru yazılmış bir iş ihtiyacı ifadesidir?",
           options: [
             "Depo süreçlerimizi dijitalleştirmek istiyoruz.",
@@ -722,24 +743,28 @@ window.COURSE = {
           explain: "Doğru ifade sorunu, ölçülebilir etkisini ve hareketsizlik maliyetini açıkça yazar. Diğerleri bir çözüm veya niyet beyanıdır; neyin ne kadar iyileşeceğini söylemez."
         },
         {
+          s: 4,
           q: "Yüksek değerli ve düşük karmaşıklıklı bir proje matriste nereye yerleşir?",
           options: ["Hızlı Kazanımlar", "Stratejik Öncelikler", "İvme Kazandırıcılar", "Soru İşaretleri"],
           answer: 0,
           explain: "Yüksek değer + düşük karmaşıklık = Hızlı Kazanımlar. Yol haritasına bunlarla başlanır; hem değer üretir hem de büyük projeler için güven ve bütçe kazandırır."
         },
         {
+          s: 3,
           q: "Verinin hiç olmadığı veya kâğıt üzerinde dağınık olduğu bir proje 'Veri Hazırlığı' boyutunda kaç puan alır?",
           options: ["1 puan", "3 puan", "0 puan", "5 puan"],
           answer: 3,
           explain: "Karmaşıklık boyutlarında yüksek puan daha zor demektir. Verinin hiç olmaması en zor durumdur, bu yüzden 5 puan alır. Değer boyutlarındaki 'yüksek = iyi' mantığıyla karıştırmayın."
         },
         {
+          s: 5,
           q: "Bir proje değer boyutlarında 4, 3, 3; karmaşıklık boyutlarında 4, 3, 2 puan aldı. Puanlama aracının kuralına göre (değer ortalaması ≥ 3 yüksek, karmaşıklık ortalaması < 3 düşük) proje nereye düşer?",
           options: ["Hızlı Kazanımlar", "Stratejik Öncelikler", "İvme Kazandırıcılar", "Soru İşaretleri"],
           answer: 1,
           explain: "Değer ortalaması 3,33 (yüksek), karmaşıklık ortalaması tam 3,00'tür; 3'ün altında olmadığı için düşük sayılmaz. Sonuç Stratejik Öncelik olur. Sınırdaki projelerde puanları ekip içinde yeniden tartışmak gerekir."
         },
         {
+          s: 1,
           q: "“Tedarikçi performansını önemli ölçüde iyileştirmek” hedefini SMART hale getirmek için en çok eksik olan nedir?",
           options: [
             "Hedefe kullanılacak YZ aracının adını eklemek",
@@ -859,18 +884,21 @@ window.COURSE = {
       ],
       quiz: [
         {
+          s: 1,
           q: "Süreç madenciliğini aynı anda 10 depo yerine tek bir deponun mal kabul sürecinde başlatmak hangi çevik ilkedir?",
           options: ["Hızlı Başarısız Ol", "Karma Ekipler", "Erdemli Döngü", "Küçük Başla, Kanıtla, Ölçeklendir"],
           answer: 3,
           explain: "Önce küçük ve kontrol edilebilir bir alanda değeri kanıtlamak, hatalardan öğrenmek ve sonra yaymak riski ve maliyeti düşürür."
         },
         {
+          s: 2,
           q: "Farklı depolarda 'Koli', 'Paket' ve 'Adet' olarak geçen birimleri tekilleştirmek hangi uygulamanın konusudur?",
           options: ["Ana Veri Yönetimi (Master Data Management)", "Veri Karnesi", "İnce Ayar (Fine-Tuning)", "Görev Madenciliği"],
           answer: 0,
           explain: "Ortak dil, Ana Veri Yönetimi ile sağlanır. Veri karnesi sorunu ölçer ve görünür kılar; tekilleştirmeyi ve birim dönüşüm kurallarını ise MDM yapar."
         },
         {
+          s: 4,
           q: "Canlıya alındıktan 8 ay sonra talep tahmin modelinin MAPE'si %14'ten %23'e çıktı; bu dönemde büyük bir müşteri satış kanalını değiştirdi. En olası açıklama ve doğru aksiyon hangisidir?",
           options: [
             "Modelde yazılım hatası vardır; model kalıcı olarak kapatılmalıdır.",
@@ -882,6 +910,7 @@ window.COURSE = {
           explain: "Koşullar değişince modelin öğrendiği örüntüler geçerliliğini yitirir; bu model kaymasıdır. Çözüm modeli atmak değil, izleme, kök neden analizi ve kontrollü yeniden eğitimdir. Halüsinasyon üretken modellere özgü bir kavramdır."
         },
         {
+          s: 3,
           q: "Temsili ROI örneğinde ortalama stok 40 milyon TL'den 36 milyon TL'ye düşüyor. Bu 4 milyon TL'lik azalmanın doğru yorumu hangisidir?",
           options: [
             "Her yıl tekrarlanan 4 milyon TL'lik kârdır.",
@@ -893,6 +922,7 @@ window.COURSE = {
           explain: "Stok azalması işletme sermayesini bir kez serbest bırakır. Her yıl tekrar eden fayda, artık taşınmayan stokun finansman, depolama ve fire maliyetidir. İkisini karıştırmak ROI'yi şişirir."
         },
         {
+          s: 4,
           q: "90 günlük pilotun sonunda model, planlamacı tahminine göre MAPE'de yalnızca 1 puan iyileşme sağladı ve planlamacılar önerilerin %70'ini elle değiştiriyor. Başta belirlenen kriter 'en az 5 puan iyileşme' idi. En doğru karar hangisidir?",
           options: [
             "Kriter karşılanmadı; ölçeklemeyin. Kök nedeni (veri, model, güven) inceleyip ya sınırlı bir iyileştirme döngüsü planlayın ya da durdurun.",
@@ -997,6 +1027,7 @@ window.COURSE = {
       ],
       quiz: [
         {
+          s: 1,
           q: "%30 Kuralı'na göre tedarik zinciri profesyonellerinden beklenen nedir?",
           options: [
             "Python ile kendi modellerini yazabilmek",
@@ -1008,18 +1039,21 @@ window.COURSE = {
           explain: "Bir dilde iş yapabilmek için tüm kelimeleri bilmek gerekmediği gibi, teknik ekiplerle etkili iş birliği için de %30 derinlikte kavramsal anlayış yeterlidir; kod yazmak gerekmez."
         },
         {
+          s: 2,
           q: "5-7 kişilik bir ekibin birkaç gün izole çalışarak tek bir probleme odaklandığı ve sonunda prototipi gerçek kullanıcılarla test ettiği etkinlik hangisidir?",
           options: ["Hackathon", "Öğrenme Maratonu", "Puanlama Çalıştayı", "Yapay Zeka Tasarım Sprinti"],
           answer: 3,
           explain: "Tasarım sprinti tek bir probleme derinlemesine odaklanır ve kullanıcı testiyle biter. Hackathon ise kısa sürede çok sayıda fikir ve prototip üretmeye yöneliktir."
         },
         {
+          s: 3,
           q: "Projede iş tarafında önceliklendirmeyi yapan, kabul kriterlerini yazan ve “bu çıktı işimize yarıyor mu?” kararını veren kişi hangi roldedir?",
           options: ["Ürün Sahibi (Product Owner)", "Veri Sorumlusu (Data Steward)", "YZ Şampiyonu (AI Champion)", "Veri Bilimci"],
           answer: 0,
           explain: "Ürün sahibi işin önceliğini ve kabulünü yönetir. Veri sorumlusu veri kalitesinden, YZ şampiyonu ise araçların ekipte benimsenmesinden sorumludur."
         },
         {
+          s: 3,
           q: "Yeni talep tahmin aracı devreye alındı, ancak planlamacılar üç ay sonra hâlâ eski Excel dosyalarıyla çalışıyor. İlk adımınız ne olmalıdır?",
           options: [
             "Excel kullanımını hemen yasaklamak",
@@ -1031,6 +1065,7 @@ window.COURSE = {
           explain: "Kullanılmama çoğunlukla güven, alışkanlık veya iş akışı uyumsuzluğundan kaynaklanır. Önce nedeni anlamak gerekir; yasak veya araç değişikliği kök nedeni çözmez."
         },
         {
+          s: 2,
           q: "Şirket içi hackathon'da 30 fikir çıktı. Fikirlerin rafa kalkmaması için en etkili adım hangisidir?",
           options: [
             "Kazananlara ödül verip etkinliği kapatmak",
