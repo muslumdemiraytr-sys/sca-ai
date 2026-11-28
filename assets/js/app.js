@@ -3,6 +3,11 @@
   "use strict";
   var C = window.COURSE;
   var KEY = "scaai.progress.v1";
+  // Tek sayfa modu: tüm sayfalar <template id="tpl-..."> olarak aynı dosyadaysa adres # ile yönlendirilir.
+  var SPA = !!document.getElementById("tpl-home");
+  var ROUTES = { home: "index.html", modules: "index.html#moduller", glossary: "sozluk.html", "case": "vaka.html", checklist: "kontrol-listesi.html" };
+  var HASHES = { home: "#home", modules: "#moduller", glossary: "#sozluk", "case": "#vaka", checklist: "#kontrol" };
+  function pageHref(p) { return SPA ? HASHES[p] : ROUTES[p]; }
 
   /* ---------- Depolama (tarayıcı destek vermezse sessizce bellekte tutar) ---------- */
   var memory = {};
@@ -43,8 +48,14 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function param(name) { return new URLSearchParams(location.search).get(name); }
-  function link(m, s) { return "kurs.html?m=" + m + "&s=" + s; }
+  function param(name) {
+    if (SPA) {
+      var mm = /^#m(\d+)-s(\d+)$/.exec(location.hash);
+      return mm ? (name === "m" ? mm[1] : mm[2]) : null;
+    }
+    return new URLSearchParams(location.search).get(name);
+  }
+  function link(m, s) { return SPA ? "#m" + m + "-s" + s : "kurs.html?m=" + m + "&s=" + s; }
   function nextUnread(m) {
     var steps = moduleSteps(m);
     var i = steps.indexOf(false);
@@ -70,18 +81,18 @@
 
   function renderChrome(page) {
     var nav = [
-      ["index.html", "Ana Sayfa", "home"],
-      ["index.html#moduller", "Modüller", "modules"],
-      ["sozluk.html", "Sözlük", "glossary"],
-      ["vaka.html", "Bitirme Projesi", "case"],
-      ["kontrol-listesi.html", "Kontrol Listesi", "checklist"]
+      [pageHref("home"), "Ana Sayfa", "home"],
+      [pageHref("modules"), "Modüller", "modules"],
+      [pageHref("glossary"), "Sözlük", "glossary"],
+      [pageHref("case"), "Bitirme Projesi", "case"],
+      [pageHref("checklist"), "Kontrol Listesi", "checklist"]
     ];
     var header = el(
       '<header class="site-header"><div class="wrap">' +
-      '<a class="brand" href="index.html"><span class="brand-mark">' + LOGO + '</span><span>SCA·AI<small>Tedarik Zinciri için Yapay Zeka</small></span></a>' +
+      '<a class="brand" href="' + pageHref("home") + '"><span class="brand-mark">' + LOGO + '</span><span>SCA·AI<small>Tedarik Zinciri için Yapay Zeka</small></span></a>' +
       '<button class="menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
       '<nav class="nav" aria-label="Ana menü">' +
-      nav.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === page ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") +
+      nav.map(function (n) { return '<a href="' + n[0] + '" data-nav="' + n[2] + '"' + (n[2] === page ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") +
       '<button class="theme-btn" aria-label="Temayı değiştir" title="Açık / koyu tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>' +
       "</nav></div></header>"
     );
@@ -92,6 +103,7 @@
       var open = navEl.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", open);
     });
+    navEl.addEventListener("click", function (e) { if (e.target.closest("a")) { navEl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
     $(".theme-btn", header).addEventListener("click", function () {
       var t = currentTheme() === "dark" ? "light" : "dark";
       applyTheme(t);
@@ -101,7 +113,7 @@
     document.body.append(el(
       '<footer class="site-footer"><div class="wrap">' +
       '<div><strong style="color:var(--ink);font-family:var(--font-head)">SCA·AI</strong> — Tedarik zinciri liderleri için ücretsiz, yazılı yapay zeka eğitimi.</div>' +
-      '<nav><a href="index.html#moduller">Modüller</a><a href="sozluk.html">Sözlük</a><a href="vaka.html">Bitirme Projesi</a><a href="kontrol-listesi.html">Kontrol Listesi</a></nav>' +
+      '<nav><a href="' + pageHref("modules") + '">Modüller</a><a href="' + pageHref("glossary") + '">Sözlük</a><a href="' + pageHref("case") + '">Bitirme Projesi</a><a href="' + pageHref("checklist") + '">Kontrol Listesi</a></nav>' +
       "</div></footer>"
     ));
   }
@@ -158,7 +170,7 @@
     }).join("") + '<a href="' + link(m, total) + '"' + (isQuiz ? ' aria-current="page"' : "") + '><span class="chk' + (quizDone(m) ? " done" : "") + '">✓</span>Alıştırma</a>';
 
     $("#course-top").innerHTML =
-      '<div class="wrap"><div class="crumb"><a href="index.html#moduller">Modüller</a> / Modül ' + m + "</div>" +
+      '<div class="wrap"><div class="crumb"><a href="' + pageHref("modules") + '">Modüller</a> / Modül ' + m + "</div>" +
       '<div class="course-title"><div class="big">' + String(m).padStart(2, "0") + "</div><div><h1>" + esc(mod.title) + "</h1><p>" + esc(mod.desc) + "</p></div></div>" +
       '<nav class="sec-tabs" aria-label="Bölümler">' + tabs + "</nav></div>";
     var cur = $('.sec-tabs [aria-current="page"]');
@@ -179,7 +191,7 @@
     // Sayfalama
     var prev = s > 1 ? link(m, s - 1) : (m > 1 ? link(m - 1, C.modules[m - 2].sections.length + 1) : null);
     var prevLabel = s > 1 ? (s - 1 === total ? "Alıştırma" : m + "." + (s - 1) + " " + mod.sections[s - 2].title) : (m > 1 ? "Modül " + (m - 1) + " alıştırması" : "");
-    var next = s < total ? link(m, s + 1) : (m < C.modules.length ? link(m + 1, 1) : "vaka.html");
+    var next = s < total ? link(m, s + 1) : (m < C.modules.length ? link(m + 1, 1) : pageHref("case"));
     var nextLabel = s < total ? (s + 1 === total ? "Alıştırma" : m + "." + (s + 1) + " " + mod.sections[s].title) : (m < C.modules.length ? "Modül " + (m + 1) + ": " + C.modules[m].short : "Bitirme Projesi");
     $("#pager").innerHTML =
       (prev ? '<a class="prev" href="' + prev + '"><small>← Önceki</small><b>' + esc(prevLabel) + "</b></a>" : "<span></span>") +
@@ -242,7 +254,7 @@
       var chk = $('.sec-tabs [aria-current="page"] .chk');
       if (quizDone(m)) {
         if (chk) chk.classList.add("done");
-        var nextHref = m < C.modules.length ? link(m + 1, 1) : "vaka.html";
+        var nextHref = m < C.modules.length ? link(m + 1, 1) : pageHref("case");
         var nextTxt = m < C.modules.length ? "Modül " + (m + 1) + "'e geç" : "Bitirme Projesine geç";
         holder.innerHTML = '<div class="done-panel"><div class="big">🎉</div><h3>Modül ' + m + " tamamlandı!</h3>" +
           '<p class="muted">Genel ilerlemen: %' + overall().pct + '</p><a class="btn accent" href="' + nextHref + '">' + nextTxt + " →</a></div>";
@@ -341,7 +353,8 @@
         clearTimeout(t); msg.textContent = "✓ Bu tarayıcıda kaydedildi"; t = setTimeout(function () { msg.textContent = ""; }, 1800);
       });
     });
-    var p = $("#print-case"); if (p) p.addEventListener("click", function () { window.print(); });
+    var p = $("#print-case");
+    if (p) { if (SPA) p.hidden = true; else p.addEventListener("click", function () { window.print(); }); }
   }
 
   /* ---------- Kontrol listesi ---------- */
@@ -359,7 +372,7 @@
       txt.textContent = n + " / " + C.checklist.length + " madde tamam";
     }
     count();
-    $("#print").addEventListener("click", function () { window.print(); });
+    if (SPA) $("#print").hidden = true; else $("#print").addEventListener("click", function () { window.print(); });
     $("#reset").addEventListener("click", function () {
       S.checks = {}; save(S);
       ul.querySelectorAll("input").forEach(function (i) { i.checked = false; }); count();
@@ -367,9 +380,33 @@
   }
 
   /* ---------- Başlat ---------- */
+  var RENDER = { home: renderHome, course: renderCourse, glossary: renderGlossary, "case": renderCase, checklist: renderChecklist };
+
+  function spaRoute() {
+    var h = location.hash.replace(/^#/, "") || "home";
+    var page = /^m\d+-s\d+$/.test(h) ? "course" : ({ sozluk: "glossary", vaka: "case", kontrol: "checklist", moduller: "home" }[h] || "home");
+    var main = $("#main");
+    main.innerHTML = document.getElementById("tpl-" + page).innerHTML;
+    document.body.setAttribute("data-page", page);
+    var navKey = page === "course" || h === "moduller" ? "modules" : page;
+    document.querySelectorAll(".nav a[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (page !== "course") document.title = { home: "SCA·AI", glossary: "Terimler Sözlüğü · SCA·AI", "case": "Bitirme Projesi · SCA·AI", checklist: "Liderin Kontrol Listesi · SCA·AI" }[page];
+    RENDER[page]();
+    var target = h === "moduller" ? document.getElementById("moduller") : null;
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    if (SPA) {
+      renderChrome("home");
+      window.addEventListener("hashchange", spaRoute);
+      spaRoute();
+      return;
+    }
     var page = document.body.getAttribute("data-page");
     renderChrome(page === "course" ? "modules" : page);
-    ({ home: renderHome, course: renderCourse, glossary: renderGlossary, "case": renderCase, checklist: renderChecklist }[page] || function () {})();
+    (RENDER[page] || function () {})();
   });
 })();
