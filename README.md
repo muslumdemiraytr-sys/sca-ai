@@ -14,13 +14,18 @@ Saf HTML/CSS/JS — derleme adımı yoktur. İlerleme ziyaretçinin tarayıcıs�
 | `sozluk.html` | Aranabilir terimler sözlüğü |
 | `vaka.html` | Bitirme projesi (Anadolu Hızlı Tüketim A.Ş.) |
 | `kontrol-listesi.html` | 10 maddelik kontrol listesi, PDF olarak yazdırılabilir |
-| `assets/js/content.js` | **Tüm ders içerikleri, sorular, sözlük ve kontrol listesi** |
+| `assets/js/content.js` | Kurs kabuğu ve kontrol listesi |
+| `assets/js/modules/m1.js … m7.js` | **Her modülün bölümleri, alıştırmaları ve sözlük terimleri** |
+| `assets/js/art.js` | Modül renkleri ve illüstrasyonlar |
+| `tools/check.js` | İçerik doğrulayıcı: `node tools/check.js [modül no]` |
 | `assets/js/app.js` | Gezinme, ilerleme, alıştırmalar, puanlama aracı |
 | `assets/css/style.css` | Tasarım (açık/koyu tema) |
 
 ## İçerik düzenleme
 
-Yeni bir bölüm, soru veya sözlük terimi eklemek için yalnızca `assets/js/content.js` dosyasını düzenleyin.
+Bir modülün bölümlerini, sorularını veya terimlerini değiştirmek için ilgili `assets/js/modules/mN.js` dosyasını düzenleyin, ardından `node tools/check.js N` ile doğrulayın. Şema ve yazım standartları için `.claude/agents/tedarik-zinciri-egitmeni.md` dosyasına bakın.
+
+Alıştırma türleri: çoktan seçmeli (`q`, `options`, `answer`, `explain`) ve açık uçlu (`type: "open"`, `q`, `hint`, `model`). `s` alanı sorunun gösterileceği bölüm numarasıdır.
 
 ## Yerelde çalıştırma
 

@@ -4,6 +4,12 @@
 (function () {
   "use strict";
   var C = window.COURSE, ART = window.ART;
+  C.modules = C.modules.filter(Boolean);
+  C.modules.forEach(function (mod, i) { mod.id = i + 1; });
+  // Sözlük: her modülün "terms" alanından toplanır.
+  C.glossary = (C.glossary || []).concat.apply([], C.modules.map(function (mod) {
+    return (mod.terms || []).map(function (t) { return { term: t.term, en: t.en || "", def: t.def, m: mod.id }; });
+  }));
   var KEY = "scaai.progress.v2";
   var SPA = document.documentElement.hasAttribute("data-spa");
   var PAGE_HUE = { home: "#4844a3", glossary: "#00b3a6", "case": "#ff9f5a", checklist: "#8a8fdc" };
@@ -13,7 +19,7 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return memory; } }
   function save() { memory = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   var S = load();
-  S.read = S.read || {}; S.quiz = S.quiz || {}; S.caseNotes = S.caseNotes || {}; S.checks = S.checks || {};
+  S.read = S.read || {}; S.quiz = S.quiz || {}; S.open = S.open || {}; S.caseNotes = S.caseNotes || {}; S.checks = S.checks || {};
 
   /* ---------- Yardımcılar ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -40,7 +46,11 @@
     });
     return out;
   }
-  function isCorrect(m, qi) { var a = S.quiz[m] || {}; return a[qi] === C.modules[m - 1].quiz[qi].answer; }
+  function isCorrect(m, qi) {
+    var q = C.modules[m - 1].quiz[qi];
+    if (q.type === "open") { var o = (S.open[m] || {})[qi]; return !!(o && o.done); }
+    var a = S.quiz[m] || {}; return a[qi] === q.answer;
+  }
   function exStat(m, s) { var ex = exercisesOf(m, s); return { total: ex.length, done: ex.filter(function (qi) { return isCorrect(m, qi); }).length }; }
   function sectionDone(m, s) { var st = exStat(m, s); return !!S.read[m + "-" + s] && st.done === st.total; }
   function moduleDone(m) { return C.modules[m - 1].sections.every(function (_, i) { return sectionDone(m, i + 1); }); }
@@ -184,8 +194,32 @@
     } else slot.innerHTML = "";
   }
 
+  function buildOpenExercise(m, qi, no, onChange) {
+    var q = C.modules[m - 1].quiz[qi];
+    S.open[m] = S.open[m] || {};
+    var cur = S.open[m][qi] || { text: "", done: false };
+    var box = el('<section class="exercise" aria-label="Alıştırma ' + no + '"><div class="ex-head"><span class="lbl">Alıştırma ' + no + ' · Uygulama</span><span class="st"></span></div>' +
+      '<div class="ex-body"><div class="qtext">' + esc(q.q) + "</div>" + (q.hint ? '<p style="color:var(--muted);font-size:15px;margin:-8px 0 16px">' + esc(q.hint) + "</p>" : "") +
+      '<textarea id="open-' + m + "-" + qi + '" placeholder="Yanıtını buraya yaz (en az birkaç cümle)…"></textarea>' +
+      '<div class="ex-actions"><button class="btn small submit" type="button">Yanıtımı kaydet ve uzman yanıtını göster</button></div><div class="fb" role="status"></div></div></section>');
+    var ta = $("textarea", box), btn = $(".submit", box), fb = $(".fb", box), st = $(".st", box);
+    ta.value = cur.text || "";
+    function paint() {
+      var ok = (ta.value || "").trim().length >= 20;
+      btn.disabled = !ok && !cur.done;
+      st.className = "st" + (cur.done ? " ok" : ""); st.textContent = cur.done ? "Tamamlandı ✓" : "Yanıtlanmadı";
+      if (cur.done) { fb.className = "feedback ok"; fb.innerHTML = "<strong>Uzman yanıtı:</strong> " + q.model + '<p style="margin:12px 0 0;color:var(--muted);font-size:14px">Kendi yanıtını bununla karşılaştır. Tek doğru yok; önemli olan gerekçenin ve ölçülebilirliğin aynı düzeyde olması.</p>'; }
+      else { fb.className = "fb"; fb.innerHTML = ""; }
+    }
+    ta.addEventListener("input", function () { cur.text = ta.value; S.open[m][qi] = cur; save(); paint(); });
+    btn.addEventListener("click", function () { if ((ta.value || "").trim().length < 20) return; cur.text = ta.value; cur.done = true; S.open[m][qi] = cur; save(); paint(); onChange(); });
+    paint();
+    return box;
+  }
+
   function buildExercise(m, qi, no, onChange) {
     var q = C.modules[m - 1].quiz[qi];
+    if (q.type === "open") return buildOpenExercise(m, qi, no, onChange);
     S.quiz[m] = S.quiz[m] || {};
     var box = el('<section class="exercise" aria-label="Alıştırma ' + no + '"><div class="ex-head"><span class="lbl">Alıştırma ' + no + '</span><span class="st"></span></div>' +
       '<div class="ex-body"><div class="qtext">' + esc(q.q) + '</div><div class="opts" role="radiogroup"></div>' +
