@@ -25,7 +25,11 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function roman(n) { return ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n] || String(n); }
+  function roman(n) {
+    var v = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]], r = "";
+    v.forEach(function (p) { while (n >= p[0]) { r += p[1]; n -= p[0]; } });
+    return r;
+  }
   var ARROW = '<svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h19M13 1l7 7-7 7"/></svg>';
   var LOGO = '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="10" r="5" fill="#fff"/><circle cx="25" cy="10" r="5" fill="#fff" fill-opacity=".55"/><circle cx="17" cy="25" r="6.5" fill="#fff"/><path d="M11 13l4.5 8M23 13l-4.5 8M14 10h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 
